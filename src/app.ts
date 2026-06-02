@@ -25,7 +25,10 @@ import { maintenanceMiddleware } from "./middleware/maintenanceMiddleware";
 
 import { rateLimitMiddleware } from "./middleware/rateLimitMiddleware";
 
-import { tracingMiddleware, axiosTracingMiddleware } from "./middleware/tracingMiddleware";
+import {
+  tracingMiddleware,
+  axiosTracingMiddleware,
+} from "./middleware/tracingMiddleware";
 import { jwtMiddleware } from "./middleware/jwtMiddleware";
 import adminRouter from "./routes/admin";
 
@@ -50,6 +53,7 @@ import statusRouter from "./routes/status";
 import systemControlRouter from "./routes/systemControl";
 import systemFailoverRouter from "./routes/systemFailover";
 import analyticsRouter from "./routes/analytics";
+import debugRouter from "./routes/debug";
 import { sendApiError } from "./lib/apiError.js";
 
 dotenv.config();
@@ -147,8 +151,6 @@ app.get(
   }),
 );
 
-
-
 app.use("/api/v1/auth", authRouter);
 
 app.use("/api", rateLimitMiddleware);
@@ -190,6 +192,9 @@ app.use("/api/v1/cache", cacheMetricsRouter);
 
 // Issue #208 – Analytics / OHLC time-series endpoint
 app.use("/api/v1/analytics", analyticsRouter);
+
+// Issue #422 – Task execution debugger
+app.use("/api/v1/debug", debugRouter);
 
 app.get("/", (req, res) => {
   res.json({
